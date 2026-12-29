@@ -1,21 +1,7 @@
-NÁVOD – HLÍDÁNÍ STK A POJIŠTĚNÍ
+HLÍDÁNÍ STK A POJIŠTĚNÍ – NOVÁ VERZE
 
-SOUBORY
-- index.html: vlastní aplikace
-- manifest.webmanifest: údaje pro přidání na plochu
-- NAVOD.txt: tento návod
+Obsahuje světlý a tmavý motiv, úvodní fotografii auta a automatické hledání fotografie vozidla podle zadaného názvu a druhu přes Wikimedia Commons. Pokud se vhodná fotografie nenajde nebo není internet, zobrazí se ikona příslušného druhu vozidla.
 
-NAHRÁNÍ NA GITHUB
-V úložišti GitHub otevřete Add file > Upload files. Nahrajte všechny tři soubory (index.html, manifest.webmanifest, NAVOD.txt) a potvrďte Commit changes.
+Nahrajte na GitHub Pages soubory index.html, manifest.webmanifest a car-banner.jpg do kořenové složky repozitáře. Původní index.html a manifest.webmanifest přepište.
 
-ZAPNUTÍ GITHUB PAGES
-V úložišti otevřete Settings > Pages. V části Build and deployment zvolte Deploy from a branch. Branch nastavte na main a složku /(root), potom Save. Počkejte na zveřejnění adresy.
-
-POUŽÍVÁNÍ
-Otevřete zveřejněnou HTTPS adresu v Safari. Přidávejte vozidla, SPZ, rok, datum STK a datum pojištění. Data se ukládají v prohlížeči tohoto zařízení. Tlačítko Záloha dat vytvoří soubor JSON; Obnovit zálohu jej načte.
-
-IKONA NA PLOCHU
-V Safari klepněte na Sdílet > Přidat na plochu > Přidat.
-
-POZNÁMKA
-Tato verze ukazuje blížící se a prošlé termíny při otevření aplikace. Neposílá automatická push oznámení ani SMS. Pravidelně exportujte zálohu.
+Fotografie vozidel se načítají z internetu; ostatní údaje zůstávají uložené v tomto prohlížeči. Upozornění do Kalendáře se exportují tlačítkem v aplikaci.
