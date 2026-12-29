@@ -1,13 +1,1 @@
-OPRAVA APLIKACE HLIDANI STK
-
-Na GitHubu v repozitari Hl-d-n-stk nahrajte a potvrďte (Commit changes) tyto soubory do hlavní složky:
-- index.html
-- car-banner.jpg
-- manifest.webmanifest
-- sw.js
-
-Všechny mají být vedle sebe, ne uvnitř další složky.
-Soubor sw.js jednorázově smaže starou cache aplikace a odhlásí starého service workera.
-Potom otevřete stránku aplikace v Safari a obnovte ji. Pokud máte aplikaci přidanou na plochu, zavřete ji a znovu spusťte.
-
-Data vozidel se ukládají lokálně v Safari. Před mazáním dat webu si případně vyexportujte zálohu.
+Nahrajte všechny soubory do kořenové složky GitHub Pages a potvrďte Commit changes. Aplikaci otevřete v Safari a obnovte stránku. Záloha vozidel je v sekci Záloha a přenos dat. Fotografie modelů se načítají z Wikimedia Commons, pokud je odpovídající obrázek dostupný; jinak se zobrazí ikona druhu vozidla.

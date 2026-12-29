@@ -7,7 +7,7 @@
 :root{color-scheme:light;--bg:#f3f5f9;--fg:#142238;--card:#fff;--muted:#718096;--line:#e7edf4;--soft:#e4ebf4;--shadow:0 8px 24px #10243a12}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#080f1b;--fg:#f4f7fb;--card:#121d2c;--muted:#a9b7c8;--line:#27364a;--soft:#26364b;--shadow:0 8px 24px #0005}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .2s,color .2s}
-header{position:relative;overflow:hidden;background:linear-gradient(180deg,#07132155,#07132120 45%,#071321bb),url('car-banner.jpg') center 53%/cover;color:#fff;min-height:320px;padding:92px 22px 30px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+header{position:relative;overflow:hidden;background:linear-gradient(180deg,#07132155,#07132120 45%,#071321bb),url('car-banner.jpg') center 53%/cover;color:#fff;min-height:225px;padding:68px 22px 22px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 header h1{font-size:clamp(25px,6vw,36px);line-height:1.12;margin:0 0 8px;font-weight:850;text-shadow:0 2px 12px #0008}
 header p{margin:0;color:#e5edf7;font-size:16px;font-weight:600;text-shadow:0 2px 8px #0009}
 header .themeToggle{position:absolute;right:18px;top:18px;border:1px solid #ffffff70;background:#071321b8;color:#fff;border-radius:26px;padding:11px 15px;min-height:44px;font-size:13px;font-weight:750;box-shadow:0 3px 12px #0004;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -27,7 +27,7 @@ input,select{width:100%;padding:12px;border:1px solid #71809666;border-radius:12
 .vehicle-card{margin-top:13px;padding:17px;border-radius:22px}
 .vehicle-main{display:flex;align-items:center;gap:14px;min-width:0;padding-bottom:13px}
 .vehicle-photo{width:118px;height:88px;object-fit:cover;border-radius:15px;background:var(--soft);flex-shrink:0}
-.vehicle-photo-fallback{width:118px;height:88px;border-radius:15px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:39px;flex-shrink:0}
+.vehicle-photo-fallback{width:118px;height:88px;border-radius:15px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:39px;flex-shrink:0}.plate-badge{display:inline-flex;align-items:center;gap:5px;margin-top:7px;padding:4px 8px 4px 5px;border:1.5px solid #25364a;border-radius:5px;background:#fff;color:#111827;font-size:13px;font-weight:850;letter-spacing:.5px;white-space:nowrap;box-shadow:0 1px 2px #0002}.plate-badge .cz{background:#1769c2;color:white;padding:3px 4px;margin:-2px 0 -2px -3px;border-radius:3px;font-size:9px;letter-spacing:0}.vehicle-photo{object-fit:contain;background:var(--soft)}.vehicle-visual{flex-shrink:0}
 .vehicle-info{min-width:0}.vehicle-info h2{overflow-wrap:anywhere;margin:0 0 7px;font-size:21px;line-height:1.15}
 .vehicle-info .muted{font-size:13px}.vehicle-info .pill{margin-top:7px}
 .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line);font-size:14px}
@@ -39,13 +39,13 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 .bottom-nav button{background:transparent;color:var(--muted);padding:7px 2px 5px;border-radius:12px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .bottom-nav button span{font-size:20px;line-height:1.1}.bottom-nav button.active{background:var(--soft);color:#0875ed}
 #vehicles{scroll-margin-top:12px}
-@media(max-width:430px){header{min-height:315px;padding-left:14px;padding-right:14px}header h1{font-size:27px}.stats{gap:7px}.stat{min-height:105px;padding:10px 4px;border-radius:17px}.stat b{font-size:24px}.stat small{font-size:11px}.vehicle-photo,.vehicle-photo-fallback{width:96px;height:78px}.vehicle-info h2{font-size:18px}.vehicle-card{padding:14px}}
+@media(max-width:430px){header{min-height:205px;padding:58px 14px 18px}header h1{font-size:27px}.stats{gap:7px}.stat{min-height:105px;padding:10px 4px;border-radius:17px}.stat b{font-size:24px}.stat small{font-size:11px}.vehicle-photo,.vehicle-photo-fallback{width:96px;height:78px}.vehicle-info h2{font-size:18px}.vehicle-card{padding:14px}}
 @media(max-width:360px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
 </style></head><body>
 <header><h1>Hlídání STK a pojištění</h1><p>Vaše vozidla vždy pod kontrolou</p><button class="themeToggle" id="themeBtn" type="button">☾ Tmavý motiv</button></header>
 <main>
 <div class="stats"><div class="stat"><b id="countCars">0</b><small>Vozidel</small></div><div class="stat"><b id="countSoon">0</b><small>Termíny do 30 dnů</small></div><div class="stat"><b id="countLate">0</b><small>Po termínu</small></div><div class="stat"><b id="countOk">0</b><small>V pořádku</small></div></div>
-<div class="actions"><button id="addBtn">＋ Přidat vozidlo</button><button class="secondary" id="calendarBtn">Přidat upozornění do kalendáře</button><button class="secondary" id="exportBtn">Záloha dat</button><button class="secondary" id="importBtn">Obnovit zálohu</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+<div class="actions"><button id="addBtn">＋ Přidat vozidlo</button><button class="secondary" id="calendarBtn">Přidat upozornění do kalendáře</button></div><section class="card backup-card"><h2 style="margin:0 0 12px;font-size:19px">Záloha a přenos dat</h2><div class="actions" style="margin:0"><button class="secondary" id="exportBtn">⇩ Exportovat zálohu</button><button class="secondary" id="importBtn">⇧ Obnovit zálohu</button><input id="importFile" type="file" accept="application/json" class="hidden"></div></section>
 <section id="formCard" class="card hidden"><h2 id="formTitle" style="margin:0 0 14px;font-size:18px">Nové vozidlo</h2>
 <form id="vehicleForm"><label>Název / značka a model</label><input id="name" required placeholder="Např. Honda CR-V">
 <div class="grid"><div><label>Druh vozidla</label><select id="vehicleType"><option value="Osobní automobil">Osobní automobil</option><option value="Motocykl">Motocykl</option><option value="Nákladní automobil">Nákladní automobil</option><option value="Dodávka">Dodávka</option><option value="Přívěs / návěs">Přívěs / návěs</option><option value="Obytný vůz">Obytný vůz</option><option value="Jiné">Jiné</option></select></div><div><label>SPZ</label><input id="plate" placeholder="2AB 1234"></div><div><label>Rok výroby</label><input id="year" type="number" min="1900" max="2100" placeholder="2019"></div><div><label>Platnost STK do</label><input id="stk" type="date"></div><div><label>Začátek pojištění</label><input id="insuranceStart" type="date"></div><div><label>Délka pojištění</label><select id="insurancePeriod"><option value="6">6 měsíců</option><option value="12" selected>1 rok</option><option value="custom">Zadat konec ručně</option></select></div><div id="customInsuranceWrap" class="hidden"><label>Pojištění platí do</label><input id="insuranceCustom" type="date"></div></div><p id="insurancePreview" class="muted">Konec pojištění se vypočítá po zadání začátku.</p>
@@ -56,8 +56,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 <button class="active" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span>Přehled</button>
 <button type="button" onclick="document.getElementById('vehicles').scrollIntoView({behavior:'smooth'})"><span>🚘</span>Vozidla</button>
 <button type="button" onclick="document.getElementById('calendarBtn').click()"><span>▦</span>Kalendář</button>
-<button type="button" onclick="document.getElementById('exportBtn').click()"><span>⇅</span>Záloha</button>
-<button type="button" onclick="document.getElementById('themeBtn').click()"><span>⚙</span>Nastavení</button>
+<button type="button" onclick="document.querySelector('.backup-card').scrollIntoView({behavior:'smooth'})"><span>⇅</span>Záloha</button>
 </nav>
 <script>
 const KEY='hlidani-stk-pojisteni-v1';const THEME_KEY='hlidani-stk-theme';let vehicles=[];let editing=null;try{vehicles=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
@@ -67,9 +66,32 @@ function status(d){if(d===null)return['Nezadáno',''];if(d<0)return['Po termínu
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function dateLine(label,date){let s=status(days(date));return `<div class="item"><span>${label}<br><span class="muted">${date?new Date(date+'T00:00:00').toLocaleDateString('cs-CZ'):'Doplnit datum'}</span></span><span class="pill ${s[1]}">${s[0]}</span></div>`}
 function render(){$('countCars').textContent=vehicles.length;let ds=vehicles.flatMap(v=>[days(v.stk),days(v.insurance)]).filter(x=>x!==null);$('countSoon').textContent=ds.filter(x=>x>=0&&x<=30).length;$('countLate').textContent=ds.filter(x=>x<0).length;$('countOk').textContent=ds.filter(x=>x>30).length;
-$('vehicles').innerHTML=vehicles.length?vehicles.map(v=>`<article class="card vehicle-card"><div class="vehicle-main"><div class="vehicle-visual">${v.photoUrl?`<img class="vehicle-photo" src="${esc(v.photoUrl)}" alt="${esc(v.name)}" loading="lazy">`:`<div class="vehicle-photo-fallback">${vehicleEmoji(v.vehicleType)}</div>`}</div><div class="vehicle-info"><h2>${esc(v.name)}</h2><div class="muted">${esc(v.plate||'Bez SPZ')}${v.year?' · '+esc(v.year):''}</div><span class="pill">${esc(v.vehicleType||'Vozidlo')}</span></div></div>${dateLine('STK platí do',v.stk)}${dateLine('Pojištění platí do',v.insurance)}${v.note?`<p class="muted">${esc(v.note)}</p>`:''}<div class="actions"><button class="secondary" onclick="editVehicle('${v.id}')">Upravit</button><button class="danger" onclick="removeVehicle('${v.id}')">Smazat</button></div></article>`).join(''):'<div class="card empty" style="margin-top:12px">Zatím nemáte přidané žádné vozidlo.<br>Klepněte na „Přidat vozidlo“.</div>';loadVehiclePhotos()}
+$('vehicles').innerHTML=vehicles.length?vehicles.map(v=>`<article class="card vehicle-card"><div class="vehicle-main"><div class="vehicle-visual">${v.photoUrl?`<img class="vehicle-photo" src="${esc(v.photoUrl)}" alt="${esc(v.name)}" loading="lazy">`:`<div class="vehicle-photo-fallback">${vehicleEmoji(v.vehicleType)}</div>`}</div><div class="vehicle-info"><h2>${esc(v.name)}</h2><div class="muted">${v.year?'Rok '+esc(v.year):' '}</div>${v.plate?`<span class="plate-badge"><span class="cz">CZ</span>${esc(v.plate.toUpperCase())}</span>`:`<span class="muted">SPZ nezadána</span>`}<br><span class="pill">${esc(v.vehicleType||'Vozidlo')}</span></div></div>${dateLine('STK platí do',v.stk)}${dateLine('Pojištění platí do',v.insurance)}${v.note?`<p class="muted">${esc(v.note)}</p>`:''}<div class="actions"><button class="secondary" onclick="editVehicle('${v.id}')">Upravit</button><button class="danger" onclick="removeVehicle('${v.id}')">Smazat</button></div></article>`).join(''):'<div class="card empty" style="margin-top:12px">Zatím nemáte přidané žádné vozidlo.<br>Klepněte na „Přidat vozidlo“.</div>';loadVehiclePhotos()}
 function vehicleEmoji(type){return type==='Motocykl'?'🏍️':type==='Přívěs / návěs'?'🚚':type==='Nákladní automobil'?'🚛':type==='Dodávka'?'🚐':type==='Obytný vůz'?'🚙':type==='Jiné'?'🚘':'🚗'}
-async function loadVehiclePhotos(){for(const v of vehicles){if(v.photoUrl||v.photoTried||!v.name)continue;v.photoTried=true;try{const q=encodeURIComponent(v.name+' '+(v.vehicleType||'vehicle'));const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+q+'&gsrnamespace=6&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=360&format=json&origin=*';const r=await fetch(url);if(!r.ok)continue;const data=await r.json();const p=Object.values(data.query?.pages||{}).find(x=>x.imageinfo?.[0]?.thumburl);if(p){v.photoUrl=p.imageinfo[0].thumburl;localStorage.setItem(KEY,JSON.stringify(vehicles));const card=[...document.querySelectorAll('#vehicles article')].find(c=>c.textContent.includes(v.name));const visual=card?.querySelector('.vehicle-visual');if(visual)visual.innerHTML=`<img class="vehicle-photo" src="${esc(v.photoUrl)}" alt="${esc(v.name)}" loading="lazy">`}}catch(e){}}}
+async function loadVehiclePhotos(){
+ for(const v of vehicles){
+  if(v.photoUrl||v.photoTried||!v.name)continue;
+  v.photoTried=true;
+  try{
+   const type=(v.vehicleType||'').toLowerCase().includes('motocykl')?'motorcycle':'car';
+   const terms=[v.name+' '+type, v.name+' vehicle'];
+   let chosen=null;
+   for(const term of terms){
+    const q=encodeURIComponent(term);
+    const api='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+q+'&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=480&format=json&origin=*';
+    const r=await fetch(api,{mode:'cors'});if(!r.ok)continue;
+    const data=await r.json();
+    const pages=Object.values(data.query?.pages||{});
+    const candidate=pages.find(p=>p.imageinfo?.[0]?.thumburl && /\.(jpg|jpeg|png|webp)(\?|$)/i.test(p.imageinfo[0].thumburl));
+    if(candidate){chosen=candidate.imageinfo[0].thumburl;break;}
+   }
+   if(chosen){v.photoUrl=chosen;localStorage.setItem(KEY,JSON.stringify(vehicles));
+    const cards=[...document.querySelectorAll('#vehicles article')];const card=cards.find(c=>c.querySelector('h2')?.textContent===v.name);const visual=card?.querySelector('.vehicle-visual');
+    if(visual){const img=document.createElement('img');img.className='vehicle-photo';img.alt=v.name;img.loading='lazy';img.src=chosen;img.onerror=()=>{visual.innerHTML='<div class="vehicle-photo-fallback">'+vehicleEmoji(v.vehicleType)+'</div>';};visual.innerHTML='';visual.appendChild(img);}
+   }
+  }catch(e){/* při nedostupném internetu zůstane odpovídající ikona vozidla */}
+ }
+}
 function addMonths(date,months){if(!date)return '';let d=new Date(date+'T12:00:00'),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+Number(months));let last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function insuranceEnd(){let start=$('insuranceStart').value,period=$('insurancePeriod').value;return period==='custom'?$('insuranceCustom').value:(start?addMonths(start,period):'')}
 function updateInsurancePreview(){let period=$('insurancePeriod').value;$('customInsuranceWrap').classList.toggle('hidden',period!=='custom');let end=insuranceEnd();$('insurancePreview').textContent=end?'Konec pojištění: '+new Date(end+'T00:00:00').toLocaleDateString('cs-CZ'):'Konec pojištění se vypočítá po zadání začátku.'}
