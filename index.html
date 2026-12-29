@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="cs"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14263d"><link rel="manifest" href="manifest.webmanifest">
+<title>Hlídání STK a pojištění</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#172334;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#14263d;color:white;padding:22px 18px}h1{font-size:23px;margin:0 0 5px}header p{margin:0;color:#cbd6e2;font-size:13px}
+main{max-width:680px;margin:auto;padding:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat,.card{background:white;border-radius:15px;padding:14px;box-shadow:0 2px 12px #1723340c}.stat{text-align:center}.stat b{display:block;font-size:22px}.stat small,.muted{color:#66758a;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}button{border:0;border-radius:11px;padding:12px 14px;font-weight:650;font-size:14px;background:#1f6feb;color:white}button.secondary{background:#e2e8f0;color:#1c2a3a}button.danger{background:#fee2e2;color:#991b1b}
+label{font-size:13px;font-weight:650;color:#35445a}input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;margin:5px 0 12px;background:white}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vehicle-head{display:flex;justify-content:space-between;gap:8px}.vehicle-head h2{margin:0;font-size:18px}.item{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid #edf0f4;font-size:14px}.pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:700;background:#e8f5ed;color:#17633a}.warn{background:#fff2df;color:#945400}.late{background:#fee2e2;color:#991b1b}.hidden{display:none!important}.empty{text-align:center;padding:30px 12px;color:#657386}footer{text-align:center;color:#8390a0;font-size:11px;padding:20px}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>Hlídání STK a pojištění</h1><p>Přehled termínů vašich vozidel v jednom místě</p></header>
+<main>
+<div class="stats"><div class="stat"><b id="countCars">0</b><small>Vozidel</small></div><div class="stat"><b id="countSoon">0</b><small>Termíny do 30 dnů</small></div><div class="stat"><b id="countLate">0</b><small>Po termínu</small></div></div>
+<div class="actions"><button id="addBtn">＋ Přidat vozidlo</button><button class="secondary" id="exportBtn">Záloha dat</button><button class="secondary" id="importBtn">Obnovit zálohu</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+<section id="formCard" class="card hidden"><h2 id="formTitle" style="margin:0 0 14px;font-size:18px">Nové vozidlo</h2>
+<form id="vehicleForm"><label>Název / značka a model</label><input id="name" required placeholder="Např. Honda CR-V">
+<div class="grid"><div><label>SPZ</label><input id="plate" placeholder="2AB 1234"></div><div><label>Rok výroby</label><input id="year" type="number" min="1900" max="2100" placeholder="2019"></div><div><label>Platnost STK do</label><input id="stk" type="date"></div><div><label>Pojištění do</label><input id="insurance" type="date"></div></div>
+<label>Poznámka</label><input id="note" placeholder="Volitelná poznámka"><div class="actions"><button type="submit">Uložit vozidlo</button><button type="button" class="secondary" id="cancelBtn">Zrušit</button></div></form></section>
+<div id="vehicles"></div><footer>Data se ukládají v tomto prohlížeči. Pravidelně si vytvořte zálohu.</footer>
+</main><script>
+const KEY='hlidani-stk-pojisteni-v1';let vehicles=[];let editing=null;try{vehicles=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const $=id=>document.getElementById(id);function save(){localStorage.setItem(KEY,JSON.stringify(vehicles));render()}
+function days(date){if(!date)return null;let a=new Date(date+'T00:00:00'),b=new Date();b.setHours(0,0,0,0);return Math.round((a-b)/86400000)}
+function status(d){if(d===null)return['Nezadáno',''];if(d<0)return['Po termínu','late'];if(d<=30)return[d===0?'Dnes':`Za ${d} dní`,'warn'];return[`Za ${d} dní`,'']}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function dateLine(label,date){let s=status(days(date));return `<div class="item"><span>${label}<br><span class="muted">${date?new Date(date+'T00:00:00').toLocaleDateString('cs-CZ'):'Doplnit datum'}</span></span><span class="pill ${s[1]}">${s[0]}</span></div>`}
+function render(){$('countCars').textContent=vehicles.length;let ds=vehicles.flatMap(v=>[days(v.stk),days(v.insurance)]).filter(x=>x!==null);$('countSoon').textContent=ds.filter(x=>x>=0&&x<=30).length;$('countLate').textContent=ds.filter(x=>x<0).length;
+$('vehicles').innerHTML=vehicles.length?vehicles.map(v=>`<article class="card" style="margin-top:12px"><div class="vehicle-head"><div><h2>${esc(v.name)}</h2><div class="muted">${esc(v.plate||'Bez SPZ')}${v.year?' · '+esc(v.year):''}</div></div><span class="pill">Vozidlo</span></div>${dateLine('STK platí do',v.stk)}${dateLine('Pojištění platí do',v.insurance)}${v.note?`<p class="muted">${esc(v.note)}</p>`:''}<div class="actions"><button class="secondary" onclick="editVehicle('${v.id}')">Upravit</button><button class="danger" onclick="removeVehicle('${v.id}')">Smazat</button></div></article>`).join(''):'<div class="card empty" style="margin-top:12px">Zatím nemáte přidané žádné vozidlo.<br>Klepněte na „Přidat vozidlo“.</div>'}
+function openForm(v){editing=v?.id||null;$('formTitle').textContent=v?'Upravit vozidlo':'Nové vozidlo';['name','plate','year','stk','insurance','note'].forEach(k=>$(k).value=v?.[k]||'');$('formCard').classList.remove('hidden');$('formCard').scrollIntoView({behavior:'smooth'})}
+function editVehicle(id){openForm(vehicles.find(v=>v.id===id))}function removeVehicle(id){if(confirm('Opravdu smazat toto vozidlo?')){vehicles=vehicles.filter(v=>v.id!==id);save()}}
+$('addBtn').onclick=()=>openForm();$('cancelBtn').onclick=()=>{$('formCard').classList.add('hidden');editing=null};
+$('vehicleForm').onsubmit=e=>{e.preventDefault();let v={id:editing||String(Date.now()),name:$('name').value.trim(),plate:$('plate').value.trim(),year:$('year').value,stk:$('stk').value,insurance:$('insurance').value,note:$('note').value.trim()};vehicles=editing?vehicles.map(x=>x.id===editing?v:x):[...vehicles,v];save();$('formCard').classList.add('hidden');editing=null};
+$('exportBtn').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(vehicles,null,2)],{type:'application/json'}));a.href=u;a.download='zalohа-hlidani-stk.json';a.click();URL.revokeObjectURL(u)};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d))throw 0;if(confirm('Současný seznam bude nahrazen. Pokračovat?')){vehicles=d;save();alert('Záloha načtena.')}}catch(x){alert('Soubor zálohy není platný.')}e.target.value=''};render();
+</script></body></html>
