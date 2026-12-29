@@ -1,7 +1,13 @@
-HLÍDÁNÍ STK A POJIŠTĚNÍ – NOVÁ VERZE
+OPRAVA APLIKACE HLIDANI STK
 
-Obsahuje světlý a tmavý motiv, úvodní fotografii auta a automatické hledání fotografie vozidla podle zadaného názvu a druhu přes Wikimedia Commons. Pokud se vhodná fotografie nenajde nebo není internet, zobrazí se ikona příslušného druhu vozidla.
+Na GitHubu v repozitari Hl-d-n-stk nahrajte a potvrďte (Commit changes) tyto soubory do hlavní složky:
+- index.html
+- car-banner.jpg
+- manifest.webmanifest
+- sw.js
 
-Nahrajte na GitHub Pages soubory index.html, manifest.webmanifest a car-banner.jpg do kořenové složky repozitáře. Původní index.html a manifest.webmanifest přepište.
+Všechny mají být vedle sebe, ne uvnitř další složky.
+Soubor sw.js jednorázově smaže starou cache aplikace a odhlásí starého service workera.
+Potom otevřete stránku aplikace v Safari a obnovte ji. Pokud máte aplikaci přidanou na plochu, zavřete ji a znovu spusťte.
 
-Fotografie vozidel se načítají z internetu; ostatní údaje zůstávají uložené v tomto prohlížeči. Upozornění do Kalendáře se exportují tlačítkem v aplikaci.
+Data vozidel se ukládají lokálně v Safari. Před mazáním dat webu si případně vyexportujte zálohu.
