@@ -1,1 +1,1 @@
-Nahrajte všechny soubory do kořenové složky GitHub Pages a potvrďte Commit changes. Aplikaci otevřete v Safari a obnovte stránku. Záloha vozidel je v sekci Záloha a přenos dat. Fotografie modelů se načítají z Wikimedia Commons, pokud je odpovídající obrázek dostupný; jinak se zobrazí ikona druhu vozidla.
+Nahraj všechny soubory do hlavní složky GitHub Pages. Přepiš index.html, manifest.webmanifest a sw.js a přidej skin-1.jpg až skin-10.jpg, icon-192.png a icon-512.png. Poté obnov stránku v Safari.
